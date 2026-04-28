@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be Winner 直播盒子监控管理平台</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <style>
+        /* 增强交互效果 */
+        .metric-card {
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .panel {
+            transition: all 0.3s ease;
+        }
+
+        .panel:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .stream-panel {
+            transition: all 0.3s ease;
+        }
+
+        .stream-panel:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .stream-item {
+            transition: all 0.2s ease;
+        }
+
+        .stream-item:hover {
+            transform: translateX(4px);
+            background: #eef2ff;
+        }
+
+        .nav-item {
+            transition: all 0.2s ease;
+        }
+
+        .notification {
+            transition: all 0.2s ease;
+        }
+
+        .notification:hover {
+            transform: scale(1.1);
+        }
+
+        .user-info {
+            transition: all 0.2s ease;
+        }
+
+        /* SVG 图标样式 */
+        .icon-svg {
+            width: 20px;
+            height: 20px;
+            vertical-align: middle;
+        }
+
+        .icon-svg-large {
+            width: 24px;
+            height: 24px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-icon">
+                    <svg class="icon-svg-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #667eea;">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </span>
+                <span class="logo-text">Be Winner 监控平台</span>
+            </div>
+        </div>
+        <nav class="nav">
+            <a href="index.html" class="nav-item active">数据大屏</a>
+            <a href="operation.html" class="nav-item">运维看板</a>
+            <a href="devices.html" class="nav-item">设备监控</a>
+            <a href="gateways.html" class="nav-item">网关监控</a>
+            <a href="#" class="nav-item">用户管理</a>
+            <a href="#" class="nav-item">系统设置</a>
+        </nav>
+        <div class="header-right">
+            <div class="notification">
+                <span class="bell-icon">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #718096;">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                </span>
+                <span class="notification-badge">5</span>
+            </div>
+            <div class="user-info">
+                <span class="user-avatar">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #667eea;">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </span>
+                <span class="user-name">管理员</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <!-- 核心指标卡片 -->
+        <section class="metrics-cards">
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-icon">
+                        <svg class="icon-svg-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #667eea;">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                    </span>
+                    <span class="metric-title">激活设备总数</span>
+                </div>
+                <div class="metric-value">12,458</div>
+                <div class="metric-trend">
+                    <span class="trend-up">
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                            <polyline points="17 6 23 6 23 12"/>
+                        </svg>
+                        8.5%
+                    </span>
+                    <span class="trend-text">较上月</span>
+                    <span style="margin-left: 15px; color: #667eea;">今日新增: 156</span>
+                </div>
+                <div class="metric-chart">
+                    <canvas id="chart1"></canvas>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-icon">
+                        <svg class="icon-svg-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #48bb78;">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                            <line x1="9" y1="9" x2="9.01" y2="9"/>
+                            <line x1="15" y1="9" x2="15.01" y2="9"/>
+                        </svg>
+                    </span>
+                    <span class="metric-title">活跃设备数</span>
+                </div>
+                <div class="metric-value">8,234</div>
+                <div class="metric-trend">
+                    <span class="trend-down">
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;">
+                            <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/>
+                            <polyline points="17 18 23 18 23 12"/>
+                        </svg>
+                        2.1%
+                    </span>
+                    <span class="trend-text">较昨日</span>
+                </div>
+                <div class="metric-chart">
+                    <canvas id="chart3"></canvas>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-icon">
+                        <svg class="icon-svg-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #a855f7;">
+                            <line x1="12" y1="20" x2="12" y2="10"/>
+                            <line x1="18" y1="20" x2="18" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="16"/>
+                        </svg>
+                    </span>
+                    <span class="metric-title">月活跃设备数</span>
+                </div>
+                <div class="metric-value">10,567</div>
+                <div class="metric-trend">
+                    <span class="trend-up">
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                            <polyline points="17 6 23 6 23 12"/>
+                        </svg>
+                        15.7%
+                    </span>
+                    <span class="trend-text">较上月</span>
+                </div>
+                <div class="metric-chart">
+                    <canvas id="chart4"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- 数据看板 -->
+        <section class="dashboard-panels">
+            <!-- 左列：小程序使用情况 -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>小程序使用情况</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="mini-metrics mini-metrics-4">
+                        <div class="mini-metric">
+                            <span class="mini-label">日活</span>
+                            <span class="mini-value">3,245</span>
+                        </div>
+                        <div class="mini-metric">
+                            <span class="mini-label">月活</span>
+                            <span class="mini-value">8,567</span>
+                        </div>
+                        <div class="mini-metric">
+                            <span class="mini-label">日充值量</span>
+                            <span class="mini-value">¥12,345</span>
+                        </div>
+                        <div class="mini-metric">
+                            <span class="mini-label">月充值量</span>
+                            <span class="mini-value">¥345,678</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <h4>小程序日活趋势（近30天）</h4>
+                        <canvas id="miniappDailyChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h4>小程序月活趋势（近12个月）</h4>
+                        <canvas id="miniappMonthlyChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h4>日充值量趋势（近30天）</h4>
+                        <canvas id="miniappDailyRechargeChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h4>月充值量趋势（近12个月）</h4>
+                        <canvas id="miniappMonthlyRechargeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 中列：流量使用情况 -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>流量使用情况</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="traffic-stats">
+                        <div class="traffic-item">
+                            <div class="traffic-label">日流量</div>
+                            <div class="traffic-value">1.2 TB</div>
+                        </div>
+                        <div class="traffic-item">
+                            <div class="traffic-label">月流量</div>
+                            <div class="traffic-value">35.6 TB</div>
+                        </div>
+                        <div class="traffic-item">
+                            <div class="traffic-label">聚合日流量</div>
+                            <div class="traffic-value">0.8 TB</div>
+                        </div>
+                        <div class="traffic-item">
+                            <div class="traffic-label">聚合月流量</div>
+                            <div class="traffic-value">24.3 TB</div>
+                        </div>
+                    </div>
+                    <div class="chart-container traffic-trend-chart">
+                        <h4>日流量趋势对比（近30天）</h4>
+                        <canvas id="trafficTrendChart"></canvas>
+                    </div>
+                    <div class="chart-container traffic-trend-chart">
+                        <h4>月流量趋势对比（近12个月）</h4>
+                        <canvas id="trafficMonthlyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右列：地域分布TOP5 -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>地域分布 TOP5</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="top5-charts">
+                        <div class="chart-container">
+                            <h4>月在线设备量 TOP5 省份</h4>
+                            <canvas id="onlineDevicesTop5"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h4>月新激活设备量 TOP5 省份</h4>
+                            <canvas id="newDevicesTop5"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h4>月流量 TOP5 省份</h4>
+                            <canvas id="trafficTop5"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h4>聚合月流量 TOP5 省份</h4>
+                            <canvas id="aggTrafficTop5"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 实时数据流 -->
+        <section class="realtime-stream">
+            <div class="stream-panel">
+                <div class="stream-header">
+                    <h3>实时设备动态</h3>
+                </div>
+                <div class="stream-content" id="deviceStream">
+                    <div class="stream-item online">
+                        <span class="time">14:23:45</span>
+                        <span class="status">上线</span>
+                        <span class="device">设备 SN202604130001 已上线</span>
+                        <span class="location">广东省 深圳市</span>
+                    </div>
+                    <div class="stream-item offline">
+                        <span class="time">14:23:12</span>
+                        <span class="status">下线</span>
+                        <span class="device">设备 SN202604130045 已下线</span>
+                        <span class="location">北京市</span>
+                    </div>
+                    <div class="stream-item online">
+                        <span class="time">14:22:58</span>
+                        <span class="status">上线</span>
+                        <span class="device">设备 SN202604130089 已上线</span>
+                        <span class="location">上海市</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stream-panel">
+                <div class="stream-header">
+                    <h3>实时告警信息</h3>
+                </div>
+                <div class="stream-content" id="alertStream">
+                    <div class="stream-item alert-error">
+                        <span class="time">14:25:15</span>
+                        <span class="status">严重</span>
+                        <span class="device">华东机房 NLB 健康检查失败</span>
+                        <span class="action">查看详情</span>
+                    </div>
+                    <div class="stream-item alert-error">
+                        <span class="time">14:23:30</span>
+                        <span class="status">严重</span>
+                        <span class="device">设备 SN202604130023 聚合连接建立失败</span>
+                        <span class="action">查看详情</span>
+                    </div>
+                    <div class="stream-item alert-warning">
+                        <span class="time">14:22:45</span>
+                        <span class="status">警告</span>
+                        <span class="device">华南机房高防带宽使用率85%</span>
+                        <span class="action">查看详情</span>
+                    </div>
+                    <div class="stream-item alert-warning">
+                        <span class="time">14:21:50</span>
+                        <span class="status">警告</span>
+                        <span class="device">设备 SN202604130045 MQTT连接异常</span>
+                        <span class="action">查看详情</span>
+                    </div>
+                    <div class="stream-item alert-info">
+                        <span class="time">14:21:20</span>
+                        <span class="status">提示</span>
+                        <span class="device">GTM已切换流量至阿里云机房</span>
+                        <span class="action">查看详情</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

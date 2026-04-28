@@ -1,0 +1,636 @@
+/* 运维看板样式 */
+
+.operation-section {
+    margin-bottom: 40px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h3 {
+    font-size: 22px;
+    color: #2d3748;
+}
+
+.refresh-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 14px;
+    color: #718096;
+}
+
+.btn-refresh {
+    padding: 6px 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    color: #2d3748;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.btn-refresh:hover {
+    background: #f7fafc;
+    border-color: #667eea;
+    color: #667eea;
+}
+
+/* 网关监控网格 */
+.gateway-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.gateway-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* 网关状态 */
+.gateway-status {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.status-item {
+    text-align: center;
+    padding: 15px;
+    background: #f7fafc;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.status-item .label {
+    display: block;
+    font-size: 12px;
+    color: #718096;
+    margin-bottom: 8px;
+}
+
+.status-item .value {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    color: #667eea;
+}
+
+.status-item .value.online {
+    color: #48bb78;
+}
+
+.status-item .value.offline {
+    color: #f56565;
+}
+
+/* 网关列表 */
+.gateway-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.gateway-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: #f7fafc;
+    border-radius: 6px;
+    border-left: 3px solid transparent;
+    border: 1px solid #e2e8f0;
+}
+
+.gateway-item.status-normal {
+    border-left: 3px solid #48bb78;
+}
+
+.gateway-item.status-warning {
+    border-left: 3px solid #ed8936;
+    background: rgba(237, 137, 54, 0.1);
+}
+
+.gateway-item.status-offline {
+    border-left: 3px solid #718096;
+}
+
+.gw-name {
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.gw-load {
+    color: #718096;
+    font-size: 14px;
+}
+
+.gw-status {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.status-normal .gw-status {
+    background: rgba(72, 187, 120, 0.2);
+    color: #48bb78;
+}
+
+.status-warning .gw-status {
+    background: rgba(237, 137, 54, 0.2);
+    color: #ed8936;
+}
+
+.status-offline .gw-status {
+    background: rgba(113, 128, 150, 0.2);
+    color: #718096;
+}
+
+/* 负载监控 */
+.load-metrics {
+    margin-bottom: 20px;
+}
+
+.load-item {
+    margin-bottom: 15px;
+}
+
+.load-label {
+    font-size: 14px;
+    color: #718096;
+    margin-bottom: 8px;
+}
+
+.load-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: #667eea;
+    margin-top: 5px;
+}
+
+/* 时延统计 */
+.latency-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.latency-item {
+    text-align: center;
+    padding: 15px;
+    background: #f7fafc;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.latency-label {
+    display: block;
+    font-size: 12px;
+    color: #718096;
+    margin-bottom: 8px;
+}
+
+.latency-value {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    color: #667eea;
+}
+
+/* 吞吐量统计 */
+.throughput-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.throughput-item {
+    text-align: center;
+    padding: 15px;
+    background: #f7fafc;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.throughput-label {
+    display: block;
+    font-size: 12px;
+    color: #718096;
+    margin-bottom: 8px;
+}
+
+.throughput-value {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    color: #667eea;
+}
+
+/* 性能监控网格 */
+.performance-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.perf-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* 聚合效率 */
+.efficiency-display {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.efficiency-value {
+    font-size: 48px;
+    font-weight: 700;
+    color: #48bb78;
+}
+
+.efficiency-trend {
+    font-size: 18px;
+    color: #48bb78;
+    margin-top: 10px;
+}
+
+/* 模式统计 */
+.mode-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.mode-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: #f7fafc;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+.mode-label {
+    color: #718096;
+}
+
+.mode-value {
+    font-weight: 700;
+    color: #667eea;
+}
+
+/* 链路质量 */
+.quality-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.quality-item {
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.quality-item.excellent {
+    background: rgba(72, 187, 120, 0.1);
+    border: 1px solid rgba(72, 187, 120, 0.3);
+}
+
+.quality-item.good {
+    background: rgba(66, 153, 225, 0.1);
+    border: 1px solid rgba(66, 153, 225, 0.3);
+}
+
+.quality-item.normal {
+    background: rgba(237, 137, 54, 0.1);
+    border: 1px solid rgba(237, 137, 54, 0.3);
+}
+
+.quality-item.poor {
+    background: rgba(245, 101, 101, 0.1);
+    border: 1px solid rgba(245, 101, 101, 0.3);
+}
+
+.quality-label {
+    display: block;
+    font-size: 12px;
+    color: #718096;
+    margin-bottom: 8px;
+}
+
+.quality-value {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.quality-item.excellent .quality-value {
+    color: #48bb78;
+}
+
+.quality-item.good .quality-value {
+    color: #4299e1;
+}
+
+.quality-item.normal .quality-value {
+    color: #ed8936;
+}
+
+.quality-item.poor .quality-value {
+    color: #f56565;
+}
+
+/* 成功率统计 */
+.success-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.success-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: #f7fafc;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.success-label {
+    color: #718096;
+}
+
+.success-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #48bb78;
+}
+
+/* 告警汇总 */
+.alert-summary {
+    display: flex;
+    gap: 15px;
+}
+
+.alert-count {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.alert-count.error {
+    background: rgba(245, 101, 101, 0.2);
+    color: #f56565;
+}
+
+.alert-count.warning {
+    background: rgba(237, 137, 54, 0.2);
+    color: #ed8936;
+}
+
+.alert-count.info {
+    background: rgba(66, 153, 225, 0.2);
+    color: #4299e1;
+}
+
+/* 告警标签页 */
+.alert-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.alert-tab {
+    padding: 10px 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    color: #718096;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.alert-tab:hover {
+    background: #f7fafc;
+    color: #2d3748;
+}
+
+.alert-tab.active {
+    background: #667eea;
+    color: #fff;
+    border-color: #667eea;
+}
+
+/* 告警内容 */
+.alert-content {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.alert-table {
+    margin: 0;
+}
+
+.alert-row.error {
+    background: rgba(245, 101, 101, 0.03);
+}
+
+.alert-row.warning {
+    background: rgba(237, 137, 54, 0.03);
+}
+
+.alert-row.info {
+    background: rgba(66, 153, 225, 0.03);
+}
+
+.status-tag {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-tag.unhandled {
+    background: rgba(245, 101, 101, 0.2);
+    color: #f56565;
+}
+
+.status-tag.handling {
+    background: rgba(237, 137, 54, 0.2);
+    color: #ed8936;
+}
+
+.status-tag.handled {
+    background: rgba(72, 187, 120, 0.2);
+    color: #48bb78;
+}
+
+.btn-action {
+    padding: 6px 12px;
+    background: #667eea;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.3s;
+}
+
+.btn-action:hover {
+    background: #764ba2;
+}
+
+/* 运维统计网格 */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #1a1f3a 0%, #0f1729 100%);
+    border: 1px solid #2a3f5f;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.stat-icon {
+    font-size: 36px;
+}
+
+.stat-info {
+    flex: 1;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #718096;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #667eea;
+    margin-bottom: 5px;
+}
+
+.stat-detail {
+    font-size: 12px;
+    color: #718096;
+}
+
+/* IDC网络监控 */
+.idc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.idc-card {
+    background: linear-gradient(135deg, #1a1f3a 0%, #0f1729 100%);
+    border: 1px solid #2a3f5f;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.bandwidth-display,
+.latency-display,
+.loss-display {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.bandwidth-value,
+.latency-value,
+.loss-value {
+    font-size: 48px;
+    font-weight: 700;
+    color: #667eea;
+}
+
+.bandwidth-detail,
+.latency-detail,
+.loss-detail {
+    font-size: 14px;
+    color: #718096;
+    margin-top: 10px;
+}
+
+/* 图表容器 */
+.chart-container {
+    margin-bottom: 20px;
+}
+
+.chart-container h4 {
+    font-size: 14px;
+    color: #718096;
+    margin-bottom: 15px;
+}
+
+.chart-container canvas {
+    max-height: 200px;
+}
+
+/* 响应式 */
+@media (max-width: 1440px) {
+    .gateway-grid,
+    .performance-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .idc-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

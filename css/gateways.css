@@ -1,0 +1,159 @@
+/* 网关监控样式 */
+
+/* 筛选区域 */
+.filter-section {
+    margin-bottom: 20px;
+}
+
+.filter-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.filter-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.filter-item label {
+    font-size: 13px;
+    color: #4a5568;
+    font-weight: 500;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* 网关列表 */
+.gateway-list-section {
+    margin-bottom: 20px;
+}
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.list-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.list-title h3 {
+    font-size: 16px;
+    color: #2d3748;
+    margin: 0;
+}
+
+.count {
+    font-size: 13px;
+    color: #718096;
+}
+
+.count strong {
+    color: #667eea;
+    font-weight: 600;
+}
+
+.list-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* 网关表格 */
+.gateway-table {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.gateway-table th {
+    background: #f7fafc;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #4a5568;
+    font-size: 13px;
+}
+
+.gateway-table td {
+    padding: 10px 12px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 13px;
+    color: #2d3748;
+}
+
+.gateway-table tr:hover {
+    background: #f7fafc;
+}
+
+/* 分页 */
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 15px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.btn-page {
+    padding: 5px 10px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #2d3748;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s;
+}
+
+.btn-page:hover:not(:disabled) {
+    background: #f7fafc;
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.btn-page.active {
+    background: #667eea;
+    color: #fff;
+    border-color: #667eea;
+}
+
+.btn-page:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.page-info {
+    margin-left: auto;
+    font-size: 13px;
+    color: #718096;
+}
+
+/* 响应式 */
+@media (max-width: 1440px) {
+    .filter-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .filter-row {
+        grid-template-columns: 1fr;
+    }
+
+    .list-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}

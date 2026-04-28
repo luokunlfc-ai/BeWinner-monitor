@@ -1,0 +1,869 @@
+/* 设备详情样式 */
+
+/* 面包屑导航 */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.breadcrumb a {
+    color: #667eea;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.breadcrumb a:hover {
+    color: #764ba2;
+}
+
+.breadcrumb .separator {
+    color: #718096;
+}
+
+.breadcrumb .current {
+    color: #2d3748;
+}
+
+/* 设备标题栏 */
+.device-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.device-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.device-title h2 {
+    font-size: 20px;
+    color: #2d3748;
+    margin: 0;
+}
+
+.device-sn {
+    font-size: 13px;
+    color: #718096;
+    padding: 4px 10px;
+    background: #f7fafc;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+.device-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Tab页签 */
+.tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 15px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px;
+}
+
+.tab-item {
+    padding: 10px 20px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: #718096;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.tab-item:hover {
+    background: #f7fafc;
+    color: #2d3748;
+}
+
+.tab-item.active {
+    background: #667eea;
+    color: #2d3748;
+}
+
+/* Tab内容 */
+.tab-content {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+/* 设备基础信息 */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.info-item label {
+    font-size: 13px;
+    color: #718096;
+    font-weight: 500;
+}
+
+.info-item span {
+    font-size: 15px;
+    color: #2d3748;
+}
+
+.btn-edit {
+    background: transparent;
+    border: none;
+    color: #667eea;
+    cursor: pointer;
+    font-size: 14px;
+    margin-left: 8px;
+    transition: color 0.3s;
+}
+
+.btn-edit:hover {
+    color: #764ba2;
+}
+
+/* 设备实时信息 */
+.realtime-section {
+    margin-bottom: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #2a3f5f;
+}
+
+.realtime-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.realtime-section h3 {
+    font-size: 18px;
+    color: #2d3748;
+    margin-bottom: 20px;
+}
+
+/* 状态网格 */
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.status-card {
+    padding: 20px;
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.status-card.online {
+    border-color: rgba(72, 187, 120, 0.3);
+    background: rgba(72, 187, 120, 0.05);
+}
+
+.status-icon {
+    font-size: 32px;
+}
+
+.status-info {
+    flex: 1;
+}
+
+.status-label {
+    font-size: 12px;
+    color: #718096;
+    margin-bottom: 5px;
+}
+
+.status-value {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+/* 信号网格 */
+.signal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.signal-card {
+    padding: 20px;
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.signal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.signal-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.signal-strength {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.signal-strength.excellent {
+    background: rgba(72, 187, 120, 0.2);
+    color: #48bb78;
+}
+
+.signal-strength.good {
+    background: rgba(66, 153, 225, 0.2);
+    color: #4299e1;
+}
+
+.signal-bars {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+    height: 60px;
+    margin-bottom: 15px;
+}
+
+.signal-bar {
+    flex: 1;
+    background: #2d3748;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.signal-bar.active {
+    background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+}
+
+.signal-details {
+    display: flex;
+    justify-content: space-around;
+    font-size: 12px;
+    color: #718096;
+}
+
+/* 流量信息网格 */
+.traffic-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.traffic-info-card {
+    padding: 20px;
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.info-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.info-icon {
+    font-size: 24px;
+}
+
+.info-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.info-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+}
+
+.info-label {
+    color: #718096;
+}
+
+.info-value {
+    color: #2d3748;
+    font-weight: 500;
+}
+
+.info-value.status-normal {
+    color: #48bb78;
+}
+
+.info-value.status-warning {
+    color: #ed8936;
+}
+
+.info-value.status-error {
+    color: #f56565;
+}
+
+.progress-bar-container {
+    margin-top: 8px;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    border-radius: 4px;
+    transition: width 0.3s;
+}
+
+.progress-bar-fill.warning {
+    background: linear-gradient(90deg, #ed8936 0%, #f6ad55 100%);
+}
+
+.progress-bar-fill.danger {
+    background: linear-gradient(90deg, #f56565 0%, #fc8181 100%);
+}
+
+/* 流量网格 */
+.traffic-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.traffic-card {
+    padding: 20px;
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.traffic-label {
+    font-size: 13px;
+    color: #718096;
+    margin-bottom: 15px;
+}
+
+.traffic-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.progress-text {
+    font-size: 14px;
+    color: #2d3748;
+    text-align: right;
+}
+
+.traffic-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #667eea;
+    text-align: center;
+}
+
+/* 速率网格 */
+.speed-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.speed-card {
+    padding: 20px;
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.speed-icon {
+    font-size: 28px;
+}
+
+.speed-info {
+    flex: 1;
+}
+
+.speed-label {
+    font-size: 12px;
+    color: #718096;
+    margin-bottom: 5px;
+}
+
+.speed-value {
+    font-size: 16px;
+    font-weight: 600;
+    color: #667eea;
+}
+
+/* 设备状态网格 */
+.device-status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.device-status-card {
+    padding: 20px;
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.status-desc {
+    font-size: 12px;
+    color: #718096;
+    margin-top: 5px;
+}
+
+/* 网卡信息 */
+.network-card {
+    margin-bottom: 30px;
+    padding: 25px;
+    background: rgba(102, 126, 234, 0.03);
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.network-card:last-child {
+    margin-bottom: 0;
+}
+
+.network-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #2a3f5f;
+}
+
+.network-header h3 {
+    font-size: 16px;
+    color: #2d3748;
+    margin: 0;
+}
+
+.network-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.network-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.network-info-item label {
+    font-size: 12px;
+    color: #718096;
+}
+
+.network-info-item span {
+    font-size: 14px;
+    color: #2d3748;
+}
+
+.network-empty {
+    text-align: center;
+    padding: 40px;
+    color: #718096;
+}
+
+/* 日志筛选 */
+.log-filters {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: rgba(102, 126, 234, 0.03);
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+/* 日志列表 */
+.log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.log-item {
+    display: grid;
+    grid-template-columns: 150px 80px 100px 1fr;
+    gap: 15px;
+    padding: 15px;
+    background: #f7fafc;
+    border-radius: 6px;
+    border-left: 3px solid transparent;
+    align-items: center;
+}
+
+.log-item.log-error {
+    border-left-color: #f56565;
+    background: rgba(245, 101, 101, 0.05);
+}
+
+.log-item.log-warning {
+    border-left-color: #ed8936;
+    background: rgba(237, 137, 54, 0.05);
+}
+
+.log-item.log-info {
+    border-left-color: #4299e1;
+    background: rgba(66, 153, 225, 0.05);
+}
+
+.log-time {
+    font-size: 13px;
+    color: #718096;
+}
+
+.log-level {
+    font-size: 13px;
+}
+
+.log-type {
+    font-size: 13px;
+    color: #718096;
+}
+
+.log-content {
+    font-size: 14px;
+    color: #2d3748;
+}
+
+/* 操作记录表格 */
+.operation-table {
+    margin: 0;
+}
+
+/* 设备检测弹窗 */
+.check-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.check-modal-content {
+    background: #ffffff;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.check-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.check-modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #2d3748;
+}
+
+.check-modal-close {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #718096;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s;
+}
+
+.check-modal-close:hover {
+    color: #2d3748;
+}
+
+.check-modal-body {
+    padding: 25px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.check-progress-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.check-step {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.check-step.checking {
+    background: rgba(102, 126, 234, 0.1);
+    border-color: #667eea;
+}
+
+.check-step.success {
+    background: rgba(72, 187, 120, 0.1);
+    border-color: #48bb78;
+}
+
+.check-step.failed {
+    background: rgba(245, 101, 101, 0.1);
+    border-color: #f56565;
+}
+
+.step-icon {
+    font-size: 24px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.step-info {
+    flex: 1;
+}
+
+.step-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 5px;
+}
+
+.step-status {
+    font-size: 13px;
+    color: #718096;
+}
+
+.check-step.checking .step-status {
+    color: #667eea;
+}
+
+.check-step.success .step-status {
+    color: #48bb78;
+}
+
+.check-step.failed .step-status {
+    color: #f56565;
+}
+
+.check-result {
+    margin-top: 20px;
+    padding: 20px;
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.result-summary {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.result-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.result-summary h4 {
+    font-size: 18px;
+    color: #2d3748;
+    margin: 10px 0;
+}
+
+.result-summary p {
+    font-size: 14px;
+    color: #718096;
+    margin: 5px 0;
+}
+
+.result-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.result-item:last-child {
+    border-bottom: none;
+}
+
+.result-label {
+    color: #718096;
+    font-weight: 500;
+}
+
+.result-value {
+    color: #2d3748;
+    font-weight: 600;
+}
+
+.result-value.success {
+    color: #48bb78;
+}
+
+.result-value.failed {
+    color: #f56565;
+}
+
+.check-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 20px 25px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* 响应式 */
+@media (max-width: 1440px) {
+    .info-grid,
+    .network-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .status-grid,
+    .speed-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 1024px) {
+    .device-header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .device-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .signal-grid,
+    .traffic-grid,
+    .traffic-info-grid,
+    .device-status-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .tabs {
+        overflow-x: auto;
+    }
+
+    .info-grid,
+    .network-info-grid,
+    .status-grid,
+    .speed-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .log-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .log-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+}

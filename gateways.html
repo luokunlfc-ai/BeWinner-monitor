@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网关监控 - Be Winner 监控平台</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/gateways.css">
+    <style>
+        /* 增强交互效果 */
+        .card {
+            transition: all 0.3s ease;
+        }
+
+        .gateway-table tbody tr {
+            transition: all 0.2s ease;
+        }
+
+        .gateway-table tbody tr:hover {
+            background: #f8fafc;
+            transform: scale(1.005);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn {
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-link {
+            transition: all 0.2s ease;
+        }
+
+        .btn-link:hover {
+            transform: translateX(4px);
+        }
+
+        .nav-item {
+            transition: all 0.2s ease;
+        }
+
+        .notification {
+            transition: all 0.2s ease;
+        }
+
+        .notification:hover {
+            transform: scale(1.1);
+        }
+
+        .user-info {
+            transition: all 0.2s ease;
+        }
+
+        /* SVG 图标样式 */
+        .icon-svg {
+            width: 20px;
+            height: 20px;
+            vertical-align: middle;
+        }
+
+        .icon-svg-large {
+            width: 24px;
+            height: 24px;
+            vertical-align: middle;
+        }
+
+        .icon-svg-small {
+            width: 16px;
+            height: 16px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-icon">
+                    <svg class="icon-svg-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #667eea;">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </span>
+                <span class="logo-text">Be Winner 监控平台</span>
+            </div>
+        </div>
+        <nav class="nav">
+            <a href="index.html" class="nav-item">数据大屏</a>
+            <a href="operation.html" class="nav-item">运维看板</a>
+            <a href="devices.html" class="nav-item">设备监控</a>
+            <a href="gateways.html" class="nav-item active">网关监控</a>
+            <a href="#" class="nav-item">用户管理</a>
+            <a href="#" class="nav-item">系统设置</a>
+        </nav>
+        <div class="header-right">
+            <div class="notification">
+                <span class="bell-icon">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #718096;">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                </span>
+                <span class="notification-badge">5</span>
+            </div>
+            <div class="user-info">
+                <span class="user-avatar">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #667eea;">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </span>
+                <span class="user-name">管理员</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <h1 class="page-title">网关监控</h1>
+
+        <!-- 筛选区域 -->
+        <section class="filter-section card">
+            <div class="filter-row">
+                <div class="filter-item">
+                    <label>网关地址/名称</label>
+                    <input type="text" class="input-text" placeholder="请输入网关地址或名称">
+                </div>
+                <div class="filter-item">
+                    <label>在线状态</label>
+                    <select class="input-select">
+                        <option value="">全部</option>
+                        <option value="online">在线</option>
+                        <option value="offline">离线</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>地域</label>
+                    <select class="input-select">
+                        <option value="">全部</option>
+                        <option value="guangdong">广东</option>
+                        <option value="beijing">北京</option>
+                        <option value="shanghai">上海</option>
+                    </select>
+                </div>
+            </div>
+            <div class="filter-actions">
+                <button class="btn btn-primary">查询</button>
+                <button class="btn btn-secondary">重置</button>
+            </div>
+        </section>
+
+        <!-- 网关列表 -->
+        <section class="gateway-list-section card">
+            <div class="list-header">
+                <div class="list-title">
+                    <h3>网关列表</h3>
+                    <span class="count">共 <strong>24</strong> 个网关</span>
+                </div>
+                <div class="list-actions">
+                    <button class="btn btn-secondary btn-sm">刷新</button>
+                </div>
+            </div>
+
+            <table class="gateway-table">
+                <thead>
+                    <tr>
+                        <th>网关地址</th>
+                        <th>网关名称</th>
+                        <th>在线状态</th>
+                        <th>设备连接数</th>
+                        <th>实时带宽</th>
+                        <th>地域</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>gw-huadong-nlb-01.bewinner.com</td>
+                        <td>华东机房-NLB-01</td>
+                        <td><span class="badge badge-success">在线</span></td>
+                        <td>1,234</td>
+                        <td>2.5 Gbps</td>
+                        <td>华东机房</td>
+                        <td><a href="gateway-detail.html?id=1" class="btn-link">查看详情</a></td>
+                    </tr>
+                    <tr>
+                        <td>gw-huadong-nlb-02.bewinner.com</td>
+                        <td>华东机房-NLB-02</td>
+                        <td><span class="badge badge-danger">离线</span></td>
+                        <td>0</td>
+                        <td>0 Gbps</td>
+                        <td>华东机房</td>
+                        <td><a href="gateway-detail.html?id=2" class="btn-link">查看详情</a></td>
+                    </tr>
+                    <tr>
+                        <td>gw-huanan-nlb-01.bewinner.com</td>
+                        <td>华南机房-NLB-01</td>
+                        <td><span class="badge badge-success">在线</span></td>
+                        <td>987</td>
+                        <td>1.8 Gbps</td>
+                        <td>华南机房</td>
+                        <td><a href="gateway-detail.html?id=3" class="btn-link">查看详情</a></td>
+                    </tr>
+                    <tr>
+                        <td>gw-aliyun-nlb-01.bewinner.com</td>
+                        <td>阿里云机房-NLB-01</td>
+                        <td><span class="badge badge-warning">异常</span></td>
+                        <td>1,456</td>
+                        <td>3.2 Gbps</td>
+                        <td>阿里云机房</td>
+                        <td><a href="gateway-detail.html?id=4" class="btn-link">查看详情</a></td>
+                    </tr>
+                    <tr>
+                        <td>gw-huadong-srv-01.bewinner.com</td>
+                        <td>华东机房-聚合服务器-01</td>
+                        <td><span class="badge badge-success">在线</span></td>
+                        <td>412</td>
+                        <td>0.9 Gbps</td>
+                        <td>华东机房</td>
+                        <td><a href="gateway-detail.html?id=5" class="btn-link">查看详情</a></td>
+                    </tr>
+                    <tr>
+                        <td>gw-huadong-srv-02.bewinner.com</td>
+                        <td>华东机房-聚合服务器-02</td>
+                        <td><span class="badge badge-success">在线</span></td>
+                        <td>398</td>
+                        <td>0.8 Gbps</td>
+                        <td>华东机房</td>
+                        <td><a href="gateway-detail.html?id=6" class="btn-link">查看详情</a></td>
+                    </tr>
+                    <tr>
+                        <td>gw-huanan-srv-01.bewinner.com</td>
+                        <td>华南机房-聚合服务器-01</td>
+                        <td><span class="badge badge-success">在线</span></td>
+                        <td>325</td>
+                        <td>0.7 Gbps</td>
+                        <td>华南机房</td>
+                        <td><a href="gateway-detail.html?id=7" class="btn-link">查看详情</a></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- 分页 -->
+            <div class="pagination">
+                <button class="btn-page" disabled>上一页</button>
+                <button class="btn-page active">1</button>
+                <button class="btn-page">2</button>
+                <button class="btn-page">3</button>
+                <button class="btn-page">下一页</button>
+                <div class="page-info">
+                    共 24 条，每页 20 条
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="js/gateways.js"></script>
+</body>
+</html>

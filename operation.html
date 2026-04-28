@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>运维看板 - Be Winner 监控平台</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/operation.css">
+    <style>
+        /* 增强交互效果 */
+        .gateway-card {
+            transition: all 0.3s ease;
+        }
+
+        .gateway-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .gateway-item {
+            transition: all 0.2s ease;
+        }
+
+        .gateway-item:hover {
+            transform: translateX(4px);
+            background: #eef2ff;
+        }
+
+        .check-card {
+            transition: all 0.3s ease;
+        }
+
+        .check-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .alert-row {
+            transition: all 0.2s ease;
+        }
+
+        .alert-row:hover {
+            background: #f8fafc !important;
+            transform: scale(1.01);
+        }
+
+        .btn-refresh {
+            transition: all 0.2s ease;
+        }
+
+        .btn-refresh:hover {
+            transform: rotate(180deg);
+        }
+
+        .btn-action {
+            transition: all 0.2s ease;
+        }
+
+        .btn-action:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-item {
+            transition: all 0.2s ease;
+        }
+
+        .notification {
+            transition: all 0.2s ease;
+        }
+
+        .notification:hover {
+            transform: scale(1.1);
+        }
+
+        .user-info {
+            transition: all 0.2s ease;
+        }
+
+        /* SVG 图标样式 */
+        .icon-svg {
+            width: 20px;
+            height: 20px;
+            vertical-align: middle;
+        }
+
+        .icon-svg-large {
+            width: 24px;
+            height: 24px;
+            vertical-align: middle;
+        }
+
+        .icon-svg-small {
+            width: 16px;
+            height: 16px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-icon">
+                    <svg class="icon-svg-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #667eea;">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </span>
+                <span class="logo-text">Be Winner 监控平台</span>
+            </div>
+        </div>
+        <nav class="nav">
+            <a href="index.html" class="nav-item">数据大屏</a>
+            <a href="operation.html" class="nav-item active">运维看板</a>
+            <a href="devices.html" class="nav-item">设备监控</a>
+            <a href="gateways.html" class="nav-item">网关监控</a>
+            <a href="#" class="nav-item">用户管理</a>
+            <a href="#" class="nav-item">系统设置</a>
+        </nav>
+        <div class="header-right">
+            <div class="notification">
+                <span class="bell-icon">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #718096;">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                </span>
+                <span class="notification-badge">5</span>
+            </div>
+            <div class="user-info">
+                <span class="user-avatar">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #667eea;">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </span>
+                <span class="user-name">管理员</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <h2 class="page-title">运维看板</h2>
+
+        <!-- 多机房部署监控 -->
+        <section class="operation-section">
+            <div class="section-header">
+                <h3>多机房部署监控</h3>
+                <div class="refresh-info">
+                    <span>自动刷新：30秒</span>
+                    <button class="btn-refresh">
+                        <svg class="icon-svg-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #667eea;">
+                            <polyline points="23 4 23 10 17 10"/>
+                            <polyline points="1 20 1 14 7 14"/>
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                        </svg>
+                        刷新
+                    </button>
+                </div>
+            </div>
+            <div class="gateway-grid">
+                <div class="gateway-card">
+                    <div class="card-title">华东机房</div>
+                    <div class="gateway-status">
+                        <div class="status-item">
+                            <span class="label">高防状态</span>
+                            <span class="value online">正常</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">NLB状态</span>
+                            <span class="value online">正常</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">聚合服务器</span>
+                            <span class="value online">3/3</span>
+                        </div>
+                    </div>
+                    <div class="gateway-list">
+                        <div class="gateway-item status-normal">
+                            <span class="gw-name">聚合服务器-01</span>
+                            <span class="gw-load">连接数: 412</span>
+                            <span class="gw-status">正常</span>
+                        </div>
+                        <div class="gateway-item status-normal">
+                            <span class="gw-name">聚合服务器-02</span>
+                            <span class="gw-load">连接数: 398</span>
+                            <span class="gw-status">正常</span>
+                        </div>
+                        <div class="gateway-item status-normal">
+                            <span class="gw-name">聚合服务器-03</span>
+                            <span class="gw-load">连接数: 385</span>
+                            <span class="gw-status">正常</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gateway-card">
+                    <div class="card-title">华南机房</div>
+                    <div class="gateway-status">
+                        <div class="status-item">
+                            <span class="label">高防状态</span>
+                            <span class="value online">正常</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">NLB状态</span>
+                            <span class="value online">正常</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">聚合服务器</span>
+                            <span class="value online">3/3</span>
+                        </div>
+                    </div>
+                    <div class="gateway-list">
+                        <div class="gateway-item status-normal">
+                            <span class="gw-name">聚合服务器-01</span>
+                            <span class="gw-load">连接数: 325</span>
+                            <span class="gw-status">正常</span>
+                        </div>
+                        <div class="gateway-item status-normal">
+                            <span class="gw-name">聚合服务器-02</span>
+                            <span class="gw-load">连接数: 298</span>
+                            <span class="gw-status">正常</span>
+                        </div>
+                        <div class="gateway-item status-normal">
+                            <span class="gw-name">聚合服务器-03</span>
+                            <span class="gw-load">连接数: 312</span>
+                            <span class="gw-status">正常</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gateway-card">
+                    <div class="card-title">阿里云机房</div>
+                    <div class="gateway-status">
+                        <div class="status-item">
+                            <span class="label">云防护</span>
+                            <span class="value online">正常</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">NLB状态</span>
+                            <span class="value online">正常</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">聚合服务器</span>
+                            <span class="value online">3/3</span>
+                        </div>
+                    </div>
+                    <div class="gateway-list">
+                        <div class="gateway-item status-normal">
+                            <span class="gw-name">聚合服务器-01</span>
+                            <span class="gw-load">连接数: 486</span>
+                            <span class="gw-status">正常</span>
+                        </div>
+                        <div class="gateway-item status-normal">
+                            <span class="gw-name">聚合服务器-02</span>
+                            <span class="gw-load">连接数: 512</span>
+                            <span class="gw-status">正常</span>
+                        </div>
+                        <div class="gateway-item status-normal">
+                            <span class="gw-name">聚合服务器-03</span>
+                            <span class="gw-load">连接数: 458</span>
+                            <span class="gw-status">正常</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gateway-card">
+                    <div class="card-title">GTM 智能调度</div>
+                    <div class="latency-stats">
+                        <div class="latency-item">
+                            <span class="latency-label">华东机房</span>
+                            <span class="latency-value">35%</span>
+                        </div>
+                        <div class="latency-item">
+                            <span class="latency-label">华南机房</span>
+                            <span class="latency-value">28%</span>
+                        </div>
+                        <div class="latency-item">
+                            <span class="latency-label">阿里云</span>
+                            <span class="latency-value">37%</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <h4>流量分布趋势（近24小时）</h4>
+                        <canvas id="gtmTrafficChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 异常告警 -->
+        <section class="operation-section">
+            <div class="section-header">
+                <h3>异常告警</h3>
+                <div class="alert-summary">
+                    <span class="alert-count error">严重: 2</span>
+                    <span class="alert-count warning">警告: 5</span>
+                    <span class="alert-count info">提示: 8</span>
+                </div>
+            </div>
+            <div class="alert-tabs">
+                <button class="alert-tab active" data-tab="service">服务端异常</button>
+                <button class="alert-tab" data-tab="device">设备端异常</button>
+                <button class="alert-tab" data-tab="network">网络异常</button>
+                <button class="alert-tab" data-tab="switch">切换记录</button>
+            </div>
+            <div class="alert-content">
+                <table class="alert-table">
+                    <thead>
+                        <tr>
+                            <th>时间</th>
+                            <th>级别</th>
+                            <th>检测模块</th>
+                            <th>异常类型</th>
+                            <th>详细信息</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="alert-row error">
+                            <td>2026-04-13 14:25:15</td>
+                            <td><span class="badge badge-error">严重</span></td>
+                            <td>负载均衡检测</td>
+                            <td>健康检查失败</td>
+                            <td>华东机房NLB后端服务器健康检查连续3次失败</td>
+                            <td><span class="status-tag unhandled">未处理</span></td>
+                            <td><button class="btn-action">处理</button></td>
+                        </tr>
+                        <tr class="alert-row error">
+                            <td>2026-04-13 14:23:30</td>
+                            <td><span class="badge badge-error">严重</span></td>
+                            <td>设备端检测</td>
+                            <td>聚合失败</td>
+                            <td>设备SN202604130023聚合连接建立失败，已重试3次</td>
+                            <td><span class="status-tag unhandled">未处理</span></td>
+                            <td><button class="btn-action">处理</button></td>
+                        </tr>
+                        <tr class="alert-row warning">
+                            <td>2026-04-13 14:22:45</td>
+                            <td><span class="badge badge-warning">警告</span></td>
+                            <td>高防检测</td>
+                            <td>带宽告警</td>
+                            <td>华南机房高防带宽使用率85%，接近阈值90%</td>
+                            <td><span class="status-tag handling">处理中</span></td>
+                            <td><button class="btn-action">查看</button></td>
+                        </tr>
+                        <tr class="alert-row warning">
+                            <td>2026-04-13 14:20:15</td>
+                            <td><span class="badge badge-warning">警告</span></td>
+                            <td>服务器检测</td>
+                            <td>MQTT连接异常</td>
+                            <td>设备SN202604130045 MQTT Broker拒绝连接</td>
+                            <td><span class="status-tag handling">处理中</span></td>
+                            <td><button class="btn-action">查看</button></td>
+                        </tr>
+                        <tr class="alert-row warning">
+                            <td>2026-04-13 14:18:42</td>
+                            <td><span class="badge badge-warning">警告</span></td>
+                            <td>服务器检测</td>
+                            <td>影子同步延迟</td>
+                            <td>阿里云机房影子同步延迟达到350ms，超过阈值300ms</td>
+                            <td><span class="status-tag unhandled">未处理</span></td>
+                            <td><button class="btn-action">处理</button></td>
+                        </tr>
+                        <tr class="alert-row info">
+                            <td>2026-04-13 14:15:20</td>
+                            <td><span class="badge badge-info">提示</span></td>
+                            <td>跨机房检测</td>
+                            <td>GTM流量切换</td>
+                            <td>GTM检测到华东机房异常，已自动切换流量至阿里云机房</td>
+                            <td><span class="status-tag handled">已处理</span></td>
+                            <td><button class="btn-action">查看</button></td>
+                        </tr>
+                        <tr class="alert-row info">
+                            <td>2026-04-13 14:12:05</td>
+                            <td><span class="badge badge-info">提示</span></td>
+                            <td>设备端检测</td>
+                            <td>链路切换</td>
+                            <td>设备SN202604130089 SIM1信号弱，已切换至SIM2</td>
+                            <td><span class="status-tag handled">已处理</span></td>
+                            <td><button class="btn-action">查看</button></td>
+                        </tr>
+                        <tr class="alert-row info">
+                            <td>2026-04-13 14:10:30</td>
+                            <td><span class="badge badge-info">提示</span></td>
+                            <td>负载均衡检测</td>
+                            <td>服务器摘除</td>
+                            <td>华东机房NLB自动摘除故障服务器，流量已分配到其他服务器</td>
+                            <td><span class="status-tag handled">已处理</span></td>
+                            <td><button class="btn-action">查看</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="js/operation.js"></script>
+</body>
+</html>
